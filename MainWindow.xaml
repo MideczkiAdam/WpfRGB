@@ -1,0 +1,45 @@
+﻿<Window x:Class="WpfRGB.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfRGB"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <Slider x:Name="sliRed" Minimum="0" Maximum="255" ValueChanged="sliChanged"/>
+            <TextBox x:Name="txtRed" Text="0" Background="Cornsilk" LostFocus="txt_LostFocus"/>
+            <Slider x:Name="sliGreen" Minimum="0" Maximum="255" ValueChanged="sliChanged"/>
+            <TextBox x:Name="txtGreen" Text="0" Background="Cornsilk" LostFocus="txt_LostFocus"/>
+            <Slider x:Name="sliBlue" Minimum="0" Maximum="255" ValueChanged="sliChanged"/>
+            <TextBox x:Name="txtBlue" Text="0" Background="Cornsilk" LostFocus="txt_LostFocus"/>
+            <Ellipse Height="150px"
+                Margin="28px"
+                Fill="Black"
+                x:Name="ellipseSample" MouseRightButtonUp="ellipseSample_MouseRightButtonUp"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Grid.Column="2">
+            <Button x:Name="rnd_btn" Content="Random" Width="70px" Margin="10px" Click="btnRandom_Click"/>
+            <TextBox x:Name="hex_color" Width="200px" Height="30px" Margin="15px" LostFocus="hex_Lostfocus"></TextBox>
+        </StackPanel>
+
+        <ListBox x:Name="lbSzinek" Grid.Column="1" Background="LightGoldenrodYellow" Margin="30 10" SelectionChanged="lbSzinek_SelectionChanged"/>
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2"
+            Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="btnSave" Content="Mentés CSV-be!" Click="btnSave_Click"/>
+            <Button x:Name="btnLoad" Content="Betöltés CSV-ből!" Click="btnLoad_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
